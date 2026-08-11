@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shanmugapriya M — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ---- Reset ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ul { list-style: none; }
+    a  { color: inherit; text-decoration: none; }
+
+    /* ---- Page ---- */
+    html { font-size: 15px; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f0f0f0;
+      color: #111;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- Print button bar (hidden on print) ---- */
+    .print-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      background: #1d4ed8;
+      color: #fff;
+      gap: 16px;
+    }
+    .print-bar p { font-size: 0.85rem; opacity: 0.85; }
+    .print-bar-actions { display: flex; gap: 10px; }
+    .btn-print, .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: background 0.18s, opacity 0.18s;
+    }
+    .btn-print {
+      background: #fff;
+      color: #1d4ed8;
+    }
+    .btn-print:hover { background: #eff6ff; }
+    .btn-back {
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn-back:hover { background: rgba(255,255,255,.25); }
+
+    /* ---- Resume sheet ---- */
+    .resume-page {
+      width: 794px;       /* A4 at 96dpi */
+      min-height: 1123px;
+      background: #fff;
+      margin: 28px auto;
+      padding: 48px 52px;
+      box-shadow: 0 4px 32px rgba(0,0,0,.12);
+    }
+
+    /* ---- Header ---- */
+    .r-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid #111;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .r-name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #111;
+      margin-bottom: 4px;
+    }
+
+    .r-degree {
+      font-size: 0.92rem;
+      color: #555;
+      font-weight: 400;
+    }
+
+    .r-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-end;
+    }
+
+    .r-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      color: #333;
+    }
+
+    .r-contact-item svg { color: #111; flex-shrink: 0; }
+
+    /* ---- Section ---- */
+    .r-section {
+      margin-bottom: 22px;
+    }
+
+    .r-section-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .r-body-text {
+      font-size: 0.875rem;
+      color: #333;
+      line-height: 1.75;
+    }
+
+    /* ---- Education entries ---- */
+    .r-edu-item {
+      margin-bottom: 12px;
+    }
+    .r-edu-item:last-child { margin-bottom: 0; }
+
+    .r-edu-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 2px;
+    }
+
+    .r-edu-sub {
+      font-size: 0.83rem;
+      color: #555;
+      margin-bottom: 1px;
+    }
+
+    /* ---- Project ---- */
+    .r-project-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 3px;
+    }
+
+    .r-project-tech {
+      font-size: 0.83rem;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .r-ul {
+      padding-left: 14px;
+    }
+
+    .r-ul li {
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.7;
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 2px;
+    }
+
+    .r-ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #555;
+    }
+
+    /* ---- Achievements ---- */
+    .r-ach-group { margin-bottom: 10px; }
+    .r-ach-group:last-child { margin-bottom: 0; }
+
+    .r-ach-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 4px;
+    }
+
+    /* ---- Skills two-column ---- */
+    .r-skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid #ddd;
+    }
+
+    .r-skills-col {
+      padding: 14px 18px;
+    }
+
+    .r-skills-col:first-child {
+      border-right: 1px solid #ddd;
+    }
+
+    .r-skills-col-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .r-skills-col .r-ul li {
+      font-size: 0.83rem;
+    }
+
+    /* ---- Declaration ---- */
+    .r-decl-text {
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .r-decl-place {
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.8;
+    }
+
+    .r-decl-place span { font-weight: 600; color: #111; }
+
+    /* ============================================================
+       PRINT STYLES
+       ============================================================ */
+    @media print {
+      html { font-size: 13px; }
+
+      body { background: #fff; }
+
+      .print-bar { display: none; }
+
+      .resume-page {
+        width: 100%;
+        min-height: unset;
+        margin: 0;
+        padding: 28px 36px;
+        box-shadow: none;
+      }
+
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print / Back bar -->
+  <div class="print-bar" role="toolbar" aria-label="Resume actions">
+    <p>Shanmugapriya M — Resume &nbsp;|&nbsp; Print or Save as PDF using Ctrl + P</p>
+    <div class="print-bar-actions">
+      <a href="index.html" class="btn-back">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Portfolio
+      </a>
+      <button class="btn-print" onclick="window.print()" aria-label="Print or save as PDF">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Resume Sheet -->
+  <main class="resume-page" role="main">
+
+    <!-- Header -->
+    <header class="r-header">
+      <div>
+        <h1 class="r-name">SHANMUGAPRIYA M</h1>
+        <p class="r-degree">Bachelor of Technology – Information Technology</p>
+      </div>
+      <address class="r-contact">
+        <div class="r-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.2 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.96-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 93444 89268
+        </div>
+        <div class="r-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <a href="mailto:Priyaselvam9943@gmail.com">Priyaselvam9943@gmail.com</a>
+        </div>
+        <div class="r-contact-item">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Odaipatti, Tamil Nadu
+        </div>
+      </address>
+    </header>
+
+    <!-- About -->
+    <section class="r-section" aria-labelledby="r-about">
+      <h2 class="r-section-title" id="r-about">About</h2>
+      <p class="r-body-text">
+        B.Tech Information Technology student with a strong interest in Python, Data Analysis,
+        and Web Development. I enjoy learning new technologies and building simple projects
+        to improve my programming skills. I am looking for an opportunity to start my career
+        in the IT industry and contribute to a growing organization.
+      </p>
+    </section>
+
+    <!-- Education -->
+    <section class="r-section" aria-labelledby="r-edu">
+      <h2 class="r-section-title" id="r-edu">Education</h2>
+
+      <div class="r-edu-item">
+        <p class="r-edu-title">Bachelor of Technology – Information Technology</p>
+        <p class="r-edu-sub">Anna University Affiliated College, Tamil Nadu</p>
+        <p class="r-edu-sub">CGPA: 8.21</p>
+      </div>
+
+      <div class="r-edu-item">
+        <p class="r-edu-title">Higher Secondary Certificate (HSC)</p>
+        <p class="r-edu-sub">Percentage: 73.2%</p>
+      </div>
+
+      <div class="r-edu-item">
+        <p class="r-edu-title">Secondary School Leaving Certificate (SSLC)</p>
+        <p class="r-edu-sub">Percentage: 75%</p>
+      </div>
+    </section>
+
+    <!-- Project -->
+    <section class="r-section" aria-labelledby="r-project">
+      <h2 class="r-section-title" id="r-project">Project</h2>
+      <p class="r-project-title">Education Task Management System</p>
+      <p class="r-project-tech">Technologies Used: Python, SQL, HTML, CSS</p>
+      <ul class="r-ul">
+        <li>Developed a simple task management system for students.</li>
+        <li>Created features to add, update, and delete academic tasks.</li>
+        <li>Stored task details using an SQL database.</li>
+        <li>Designed a simple interface using HTML and CSS.</li>
+        <li>Used Python to manage task operations.</li>
+      </ul>
+    </section>
+
+    <!-- Achievements -->
+    <section class="r-section" aria-labelledby="r-ach">
+      <h2 class="r-section-title" id="r-ach">Achievements</h2>
+
+      <div class="r-ach-group">
+        <p class="r-ach-label">Academic</p>
+        <ul class="r-ul">
+          <li>Presented a paper on "Artificial Intelligence" at Sri Venkateshwara Engineering College.</li>
+        </ul>
+      </div>
+
+      <div class="r-ach-group">
+        <p class="r-ach-label">Extra-Curricular</p>
+        <ul class="r-ul">
+          <li>Won a Chess Tournament and qualified to watch the Chess Olympiad 2022.</li>
+          <li>Received the Young Youth Icon Award (2022) for outstanding achievement.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="r-section" aria-labelledby="r-skills">
+      <h2 class="r-section-title" id="r-skills">Skills</h2>
+      <div class="r-skills-grid">
+        <div class="r-skills-col">
+          <p class="r-skills-col-title">Technical Skills</p>
+          <ul class="r-ul">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>HTML &amp; CSS</li>
+            <li>MS Excel</li>
+          </ul>
+        </div>
+        <div class="r-skills-col">
+          <p class="r-skills-col-title">Personal Skills</p>
+          <ul class="r-ul">
+            <li>Communication</li>
+            <li>Teamwork</li>
+            <li>Problem Solving</li>
+            <li>Time Management</li>
+            <li>Adaptability</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Declaration -->
+    <section class="r-section" aria-labelledby="r-decl">
+      <h2 class="r-section-title" id="r-decl">Declaration</h2>
+      <p class="r-decl-text">
+        I hereby declare that the information given above is true and correct to the best of my knowledge.
+      </p>
+      <p class="r-decl-place">
+        <span>Place:</span> Odaipatti<br />
+        <span>Date:</span> 15-07-2026
+      </p>
+    </section>
+
+  </main>
+
+</body>
+</html>
